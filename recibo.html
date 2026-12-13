@@ -51,7 +51,7 @@
     // Función para obtener los parámetros de la URL
     function getQueryParams() {
         const urlParams = new URLSearchParams(window.location.search);
-        const campos = ["Nombre", "apellido", "Fecha", "monto", "tipo_operacion", "motivo","ventas_impagos"];
+        const campos = ["Nombre", "apellido", "Fecha", "monto", "tipo_operacion", "motivo","ventas_impagos", "caja"];
 
         // Rellenar los campos si existen en los parámetros de la URL (excepto saldo que se trata aparte)
         campos.forEach(campo => {
@@ -61,21 +61,6 @@
                 elemento.innerHTML = valor;
             }
         });
-
-        // Mostrar Caja solo para depósitos o retiros y agregar el símbolo monetario
-        const tipoOperacion = urlParams.get("tipo_operacion");
-        const cajaP = document.getElementById("caja");
-        const cajaValor = document.getElementById("caja_valor");
-        const cajaParam = urlParams.get("caja");
-        const esDepositoORetiro = tipoOperacion === "Depósito" || tipoOperacion === "Retiro";
-
-        cajaP.style.display = esDepositoORetiro ? "" : "none";
-        if (esDepositoORetiro && cajaParam !== null && cajaParam.trim() !== "") {
-            cajaValor.innerHTML = cajaParam + " Bs";
-        } else {
-            cajaValor.innerHTML = "";
-        }
-
         // Mostrar/ocultar fila motivo
         if (!urlParams.get("motivo")) {
             document.getElementById("fila-motivo").style.display = "none";
@@ -180,7 +165,7 @@
         
          <p style="font-size: 13px;margin-top: 7px;margin-bottom: 0px;">Fact. Impagos:<span style="margin-left: 4px;" id="ventas_impagos"></span></p>
           <p style="font-size: 13px;margin-top: 6px">Saldo pend:<span style="margin-left: 4px;" id="saldo"></span></p>
-          <p id="caja" style="font-size: 13px;margin-top: -8px;display: none;">Caja:<span style="margin-left: 4px;" id="caja_valor"></span></p>
+          <p style="font-size: 13px;margin-top: -8px">Caja:<span style="margin-left: 4px;" id="caja"></span></p>
      </div> 
      <div class="centrar-texto">
      <p style="margin-bottom:-15px; margin-top: 1.5cm;" >---------------------</p>
