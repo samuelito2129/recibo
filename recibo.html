@@ -61,6 +61,15 @@
                 elemento.innerHTML = valor;
             }
         });
+
+        // Agregar el sufijo monetario al valor recibido por Caja si es mayor que cero
+        const cajaElem = document.getElementById("caja");
+        const cajaTexto = cajaElem.textContent.trim();
+        const numeroCaja = Number(cajaTexto.replace(/[^0-9.-]+/g, "").trim());
+        if (!isNaN(numeroCaja) && numeroCaja > 0 && !/Bs$/i.test(cajaTexto)) {
+            cajaElem.textContent = cajaTexto + " Bs";
+        }
+
         // Mostrar/ocultar fila motivo
         if (!urlParams.get("motivo")) {
             document.getElementById("fila-motivo").style.display = "none";
