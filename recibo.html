@@ -62,6 +62,13 @@
             }
         });
 
+        // Mostrar Caja solo cuando el tipo de operación sea Depósito o Retiro
+        const tipoOperacionElem = document.getElementById("tipo_operacion");
+        const cajaParrafo = document.getElementById("fila-caja");
+        const tipoOperacion = tipoOperacionElem.textContent.trim();
+        const mostrarCaja = tipoOperacion === "Depósito" || tipoOperacion === "Retiro";
+        cajaParrafo.style.display = mostrarCaja ? "" : "none";
+
         // Agregar el sufijo monetario al valor recibido por Caja si es mayor que cero
         const cajaElem = document.getElementById("caja");
         const cajaTexto = cajaElem.textContent.trim();
@@ -174,7 +181,7 @@
         
          <p style="font-size: 13px;margin-top: 7px;margin-bottom: 0px;">Fact. Impagos:<span style="margin-left: 4px;" id="ventas_impagos"></span></p>
           <p style="font-size: 13px;margin-top: 6px">Saldo pend:<span style="margin-left: 4px;" id="saldo"></span></p>
-          <p style="font-size: 13px;margin-top: -8px">Caja:<span style="margin-left: 4px;" id="caja"></span></p>
+          <p id="fila-caja" style="font-size: 13px;margin-top: -8px;display: none;">Caja:<span style="margin-left: 4px;" id="caja"></span></p>
      </div> 
      <div class="centrar-texto">
      <p style="margin-bottom:-15px; margin-top: 1.5cm;" >---------------------</p>
